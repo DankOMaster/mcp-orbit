@@ -97,7 +97,7 @@ Prefer to let your client handle the tools? Use `/mcp` instead of `/mcp/discover
 
 - A dashboard for servers, tools, groups, tokens and activity, in light and dark modes
 - Import from Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex and Zed
-- JSON output for scripts and CI: `mcp-orbit list --json` and `mcp-orbit search <words> --json`
+- JSON output for scripts and CI: `mcp-orbit list --json` and `mcp-orbit search "github issues" --json`
 - One Node process with a SQLite file. **No database to run.** Docker image included.
 
 📖 **Docs:** <https://mcp-orbit-docs.vercel.app>. They cover connecting clients, groups, the CLI, the REST API and deployment.
