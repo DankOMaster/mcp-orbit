@@ -5,6 +5,17 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Import finds the MCP servers configured in Zed (`context_servers` in Zed's `settings.json`), on the command line
+  and in the dashboard.
+- `mcp-orbit list` and `mcp-orbit search` take `--json` and print JSON instead of a table, for scripts and CI.
+- A support guide, `SUPPORT.md`, on where to look first and what to include in a bug report.
+- Docs: connect examples for Windsurf and Gemini CLI.
+
+### Changed
+- The three discovery tools set all four MCP tool hints. `search_tools` and `describe_tool` are read-only;
+  `call_tool` is marked as possibly destructive and open-world.
+
 ## [0.3.5] - 2026-12-26
 
 ### Changed

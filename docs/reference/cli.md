@@ -65,6 +65,14 @@ with `start` to get the same servers. Servers that need a browser sign-in must b
 | `enable <tool>` / `disable <tool>` | switch a tool on or off |
 | `call <tool> ['{"json":"args"}']` | run a tool |
 
+With `--json`, `list` and `search` print the same data the REST API returns and nothing else, so the output can go
+straight into a script. Stored header and environment values are masked, as they are in the API.
+
+```bash
+mcp-orbit list tools --json | jq -r '.[].name'
+mcp-orbit search create issue --json | jq '.[0].qualified'
+```
+
 ## Groups and tokens
 
 | Command | |
