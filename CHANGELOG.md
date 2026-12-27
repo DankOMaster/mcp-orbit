@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-27
+
 ### Fixed
 - README: the search example no longer uses an angle-bracket placeholder. The README has not rendered on npmjs.com
   since 0.4.0, where that placeholder was added.
@@ -175,6 +177,7 @@ First release.
 - Activity log with latency, errors and the calling client.
 - Dashboard (light and dark), CLI, REST API, Docker image and docs site.
 
+[1.0.2]: https://github.com/sujay2306/mcp-orbit/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/sujay2306/mcp-orbit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.2...v1.0.0
 [0.4.2]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.1...v0.4.2
