@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-27
+
 ### Changed
 - README: back to the 0.3.5 text for now, to test whether npmjs.com shows it again. The Zed, JSON output and Help
   lines return once it does.
@@ -181,6 +183,7 @@ First release.
 - Activity log with latency, errors and the calling client.
 - Dashboard (light and dark), CLI, REST API, Docker image and docs site.
 
+[1.0.3]: https://github.com/sujay2306/mcp-orbit/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/sujay2306/mcp-orbit/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/sujay2306/mcp-orbit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.2...v1.0.0
