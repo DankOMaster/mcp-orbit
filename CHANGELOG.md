@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-27
+
 ### Changed
 - A server that does not offer automatic sign-in, such as GitHub's, now says to add it with an access token
   (`--bearer <token>`) instead of showing a protocol error, and is no longer retried in the background.
@@ -158,6 +160,7 @@ First release.
 - Activity log with latency, errors and the calling client.
 - Dashboard (light and dark), CLI, REST API, Docker image and docs site.
 
+[0.4.2]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/sujay2306/mcp-orbit/compare/v0.3.5...v0.4.0
 [0.3.5]: https://github.com/sujay2306/mcp-orbit/compare/v0.3.4...v0.3.5
