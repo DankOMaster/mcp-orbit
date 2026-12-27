@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- A server that does not offer automatic sign-in, such as GitHub's, now says to add it with an access token
+  (`--bearer <token>`) instead of showing a protocol error, and is no longer retried in the background.
+
 ## [0.4.1] - 2026-12-27
 
 ### Changed
