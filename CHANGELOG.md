@@ -16,6 +16,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - The three discovery tools set all four MCP tool hints. `search_tools` and `describe_tool` are read-only;
   `call_tool` is marked as possibly destructive and open-world.
 
+### Fixed
+- Dashboard: the name field in Add server and New group checks the name in the browser again. Current Chrome
+  rejected the pattern, so a bad name was only caught after submitting.
+
 ## [0.3.5] - 2026-12-26
 
 ### Changed

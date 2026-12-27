@@ -268,7 +268,7 @@ function AddServer({ onClose, onDone }: { onClose: () => void; onDone: (online: 
         {tab !== "import" && (
           <label className="field">
             <span>Name</span>
-            <input className="input" value={f.name} onChange={set("name")} placeholder="github" pattern="[a-z0-9][a-z0-9-]*" required autoFocus />
+            <input className="input" value={f.name} onChange={set("name")} placeholder="github" pattern="[a-z0-9][a-z0-9\-]*" required autoFocus />
             <div className="hint">Tools appear as <code>{f.name || "name"}__tool_name</code>.</div>
           </label>
         )}
@@ -657,7 +657,7 @@ function CreateGroup({ onClose, onDone }: { onClose: () => void; onDone: () => v
   return (
     <Modal title="New group" onClose={onClose}>
       <form onSubmit={submit}>
-        <label className="field"><span>Name</span><input className="input" value={name} onChange={(e) => setName(e.target.value)} pattern="[a-z0-9][a-z0-9-]*" required autoFocus placeholder="support-agent" /></label>
+        <label className="field"><span>Name</span><input className="input" value={name} onChange={(e) => setName(e.target.value)} pattern="[a-z0-9][a-z0-9\-]*" required autoFocus placeholder="support-agent" /></label>
         <label className="field"><span>Description</span><input className="input" value={description} onChange={(e) => setDescription(e.target.value)} /></label>
         <label className="field">
           <span>Include whole servers</span>
