@@ -149,7 +149,7 @@ before(async () => {
 after(async () => {
   proc?.kill();
   await up?.stop();
-  rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+  rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
 test("a server that needs sign-in waits with a sign-in URL instead of failing", async () => {

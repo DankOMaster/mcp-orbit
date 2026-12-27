@@ -35,7 +35,7 @@ export async function startGateway({ adminToken, home: fillHome } = {}) {
     stop: async () => {
       proc.kill();
       await new Promise((r) => (proc.exitCode !== null ? r() : proc.once("exit", r)));
-      rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+      rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     },
   };
 }

@@ -18,7 +18,7 @@ before(() => {
   config = join(dir, "servers.json");
   writeFileSync(config, JSON.stringify({ mcpServers: { demo: { command: process.execPath, args: [join(root, "examples/demo-server.mjs")] } } }));
 });
-after(() => rmSync(dir, { recursive: true, force: true }));
+after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 async function connect(...args) {
   const client = new Client({ name: "stdio-test", version: "1" });
