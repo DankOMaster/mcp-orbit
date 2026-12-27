@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- README: the Zed import, JSON output and Help lines are back. Removing them in 1.0.3 did not bring the README
+  back on npmjs.com, so they were not the cause.
+
 ## [1.0.3] - 2026-12-27
 
 ### Changed
