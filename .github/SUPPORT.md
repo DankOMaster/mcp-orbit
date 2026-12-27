@@ -4,7 +4,7 @@ Thanks for using MCP Orbit. This page explains where to look first and what to i
 
 ## Start with the documentation
 
-Check the [README](README.md), the guides in the `docs` folder, and the configurations in `examples`. Search existing issues before opening a new one, especially for client connection and OAuth problems that may already have a documented fix.
+Check the [README](../README.md), the guides in the `docs` folder, and the configurations in `examples`. Search existing issues before opening a new one, especially for client connection and OAuth problems that may already have a documented fix.
 
 ## Asking a question
 

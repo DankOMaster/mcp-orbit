@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- `CONTRIBUTING.md`, `SECURITY.md` and `SUPPORT.md` moved to `.github/`, and the FAQ is now a docs page at
+  `/guide/faq`, to keep the repository root small.
 - README: the Zed import, JSON output and Help lines are back. Removing them in 1.0.3 did not bring the README
   back on npmjs.com, so they were not the cause.
 

@@ -102,7 +102,7 @@ Prefer to let your client handle the tools? Use `/mcp` instead of `/mcp/discover
 
 📖 **Docs:** <https://mcp-orbit-docs.vercel.app>. They cover connecting clients, groups, the CLI, the REST API and deployment.
 📝 **Changes:** [CHANGELOG.md](https://github.com/sujay2306/mcp-orbit/blob/main/CHANGELOG.md)
-💬 **Help:** [SUPPORT.md](https://github.com/sujay2306/mcp-orbit/blob/main/SUPPORT.md)
+💬 **Help:** [SUPPORT.md](https://github.com/sujay2306/mcp-orbit/blob/main/.github/SUPPORT.md)
 
 ## License
 
@@ -112,4 +112,4 @@ license. All runtime dependencies are MIT licensed.
 
 mcp-orbit is independent and not affiliated with Anthropic, Cursor, Microsoft, Google or OpenAI.
 
-[Contributing](https://github.com/sujay2306/mcp-orbit/blob/main/CONTRIBUTING.md) · [Security](https://github.com/sujay2306/mcp-orbit/blob/main/SECURITY.md)
+[Contributing](https://github.com/sujay2306/mcp-orbit/blob/main/.github/CONTRIBUTING.md) · [Security](https://github.com/sujay2306/mcp-orbit/blob/main/.github/SECURITY.md)

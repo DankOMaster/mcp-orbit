@@ -37,6 +37,8 @@ Requires Node.js 22.13 or newer.
 - `npm run build && npm test` must pass. CI also runs it on macOS and Windows, runs the dashboard browser tests,
   builds the docs and the Docker image, and installs the packed npm package.
 - Update the docs in `docs/` when you change a flag, endpoint or user-facing behaviour.
+- Do not add new Markdown files at the repository root. User documentation goes in `docs/guide/` or `docs/reference/`,
+  with a sidebar entry in `docs/.vitepress/config.mts`. Project files such as this one live in `.github/`.
 
 ## Releases
 
@@ -46,4 +48,4 @@ Merging never publishes anything. A maintainer releases from **Actions → Relea
 
 ## License of contributions
 
-By submitting a contribution you agree that it is licensed under the project's [Apache License 2.0](LICENSE).
+By submitting a contribution you agree that it is licensed under the project's [Apache License 2.0](../LICENSE).
