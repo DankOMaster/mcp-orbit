@@ -45,8 +45,8 @@ const readBody = (req) =>
   });
 
 /** An MCP server that needs a bearer token, plus the OAuth endpoints that hand one out. */
-async function oauthUpstream() {
-  const state = { clients: new Map(), codes: new Map(), tokens: new Set(), refresh: new Set(), calls: 0, registered: 0, seen: [] };
+async function oauthUpstream({ registration = true, staticTokens = [] } = {}) {
+  const state = { clients: new Map(), codes: new Map(), tokens: new Set(staticTokens), refresh: new Set(), calls: 0, registered: 0, seen: [] };
   const http = createServer(async (req, res) => {
     const origin = `http://127.0.0.1:${http.address().port}`;
     const url = new URL(req.url, origin);
@@ -60,7 +60,7 @@ async function oauthUpstream() {
         issuer: origin,
         authorization_endpoint: `${origin}/authorize`,
         token_endpoint: `${origin}/token`,
-        registration_endpoint: `${origin}/register`,
+        ...(registration ? { registration_endpoint: `${origin}/register` } : {}),
         response_types_supported: ["code"],
         grant_types_supported: ["authorization_code", "refresh_token"],
         code_challenge_methods_supported: ["S256"],
@@ -69,7 +69,7 @@ async function oauthUpstream() {
     }
     if (url.pathname.startsWith("/.well-known/")) return json(404, { error: "not_found" });
 
-    if (url.pathname === "/register" && req.method === "POST") {
+    if (url.pathname === "/register" && req.method === "POST" && registration) {
       const meta = JSON.parse(await readBody(req));
       const client_id = `client-${randomUUID()}`;
       state.clients.set(client_id, meta);
@@ -226,4 +226,28 @@ test("the sign-in survives a gateway restart", async () => {
   await until(async () => (await fetch(base + "/api/health", { headers: { authorization: `Bearer ${ADMIN}` } }).catch(() => null))?.ok, "the gateway to restart");
   await until(async () => (await api("GET", "/servers")).body.find((s) => s.name === "secure")?.status === "online", "the server to come back online");
   assert.equal(up.state.registered, 1, "the gateway did not register a second client");
+});
+
+test("a server without automatic sign-in says to use a token, and works once it has one", async () => {
+  // GitHub's server is like this: it only takes apps registered with it by hand.
+  const manual = await oauthUpstream({ registration: false, staticTokens: ["pat-123"] });
+  try {
+    const r = await api("POST", "/servers", { name: "manual", url: `${manual.origin}/mcp` });
+    assert.equal(r.status, 201);
+    assert.equal(r.body.status, "error");
+    assert.match(r.body.error, /does not offer automatic sign-in/);
+    assert.match(r.body.error, /--bearer <token>/);
+    assert.doesNotMatch(r.body.error, /dynamic client registration/);
+
+    const a = await api("POST", "/servers/manual/authorize");
+    assert.equal(a.status, 400);
+    assert.match(a.body.error, /does not offer automatic sign-in/);
+
+    const fixed = await api("POST", "/servers", { name: "manual", url: `${manual.origin}/mcp`, bearerToken: "pat-123" });
+    assert.equal(fixed.body.status, "online", fixed.body.error);
+    assert.equal(fixed.body.counts.tools, 1);
+  } finally {
+    await api("DELETE", "/servers/manual");
+    await manual.stop();
+  }
 });
