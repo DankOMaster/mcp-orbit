@@ -96,7 +96,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t mcp-orbit:ci .
+      - run: docker build -f docker/Dockerfile -t mcp-orbit:ci .
+      - run: docker compose -f docker/docker-compose.yaml build   # the compose file must find the Dockerfile too
       - name: Start the container and call it
         run: |
           docker run -d --name orbit -p 8080:8080 mcp-orbit:ci

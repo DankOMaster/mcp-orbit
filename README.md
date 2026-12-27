@@ -80,7 +80,7 @@ mcp-orbit -v
 
 ```bash
 git clone https://github.com/sujay2306/mcp-orbit && cd mcp-orbit
-docker compose up -d                         # dashboard at http://localhost:8080, data in a volume
+docker compose -f docker/docker-compose.yaml up -d   # dashboard at http://localhost:8080, data in a volume
 ```
 
 ## Doesn't Claude Code already search tools?

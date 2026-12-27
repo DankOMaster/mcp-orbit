@@ -8,6 +8,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Changed
 - `CONTRIBUTING.md`, `SECURITY.md` and `SUPPORT.md` moved to `.github/`, and the FAQ is now a docs page at
   `/guide/faq`, to keep the repository root small.
+- The Docker files moved to `docker/`. Use `docker compose -f docker/docker-compose.yaml up -d` and
+  `docker build -f docker/Dockerfile -t mcp-orbit .` from the repository root. The compose project keeps the name
+  `mcp-orbit`, so the existing data volume is still used.
 - README: the Zed import, JSON output and Help lines are back. Removing them in 1.0.3 did not bring the README
   back on npmjs.com, so they were not the cause.
 
