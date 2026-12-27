@@ -34,7 +34,7 @@ Requires Node.js 22.13 or newer.
 
 - Open an issue first for anything larger than a small fix, so we can agree on the approach.
 - Keep each pull request to one change, and add or update a test in `test/` when behaviour changes.
-- `npm run build && npm test` must pass. CI also runs it on macOS and Windows, runs the dashboard browser tests,
+- `npm run build && npm test` must pass. CI also runs the dashboard browser tests,
   builds the docs and the Docker image, and installs the packed npm package.
 - Update the docs in `docs/` when you change a flag, endpoint or user-facing behaviour.
 - Do not add new Markdown files at the repository root. User documentation goes in `docs/guide/` or `docs/reference/`,
