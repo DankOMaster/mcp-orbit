@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-27
+
+### Changed
+- Maintenance release.
+
 ## [1.0.0] - 2026-12-27
 
 ### Fixed
@@ -166,6 +171,7 @@ First release.
 - Activity log with latency, errors and the calling client.
 - Dashboard (light and dark), CLI, REST API, Docker image and docs site.
 
+[1.0.1]: https://github.com/sujay2306/mcp-orbit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.2...v1.0.0
 [0.4.2]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.0...v0.4.1
