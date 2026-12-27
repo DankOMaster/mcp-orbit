@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- The terminal running `mcp-orbit start` prints a new line when a server's state changes, for example after you sign
+  in from the dashboard. It used to keep showing "Sign-in required" from startup.
+
 ## [0.4.2] - 2026-12-27
 
 ### Changed

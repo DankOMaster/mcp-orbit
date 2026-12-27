@@ -20,6 +20,7 @@ const port = 19000 + Math.floor(Math.random() * 1000);
 const base = `http://127.0.0.1:${port}`;
 const ADMIN = "test-admin-token";
 let proc, dir, up;
+let out = ""; // what the gateway prints in its terminal
 
 const api = async (method, path, body) => {
   const r = await fetch(base + "/api" + path, {
@@ -141,8 +142,9 @@ before(async () => {
   up = await oauthUpstream();
   proc = spawn(process.execPath, [cli, "start", "--port", String(port), "--db", join(dir, "t.db")], {
     env: { ...process.env, ORBIT_ADMIN_TOKEN: ADMIN, HOME: home, USERPROFILE: home },
-    stdio: "ignore",
+    stdio: ["ignore", "pipe", "ignore"],
   });
+  proc.stdout.on("data", (d) => (out += d));
   await until(async () => (await fetch(base + "/api/health", { headers: { authorization: `Bearer ${ADMIN}` } }).catch(() => null))?.ok, "the gateway to start");
 });
 
@@ -167,6 +169,7 @@ test("a server that needs sign-in waits with a sign-in URL instead of failing", 
   assert.ok(authUrl.searchParams.get("code_challenge"), "PKCE challenge is sent");
   assert.ok(up.state.clients.has(authUrl.searchParams.get("client_id")), "the gateway registered itself as a client");
   assert.match(authUrl.searchParams.get("state"), /^secure\./);
+  await until(() => out.includes("✗ secure (http) Sign-in required"), "the terminal to say sign-in is needed");
 });
 
 test("a callback with an unknown state is refused", async () => {
@@ -196,6 +199,10 @@ test("after sign-in the server comes online and its tools can be called", async 
   const s = (await api("GET", "/servers")).body.find((x) => x.name === "secure");
   assert.equal(s.counts.tools, 1);
   assert.equal(s.authUrl, null);
+  // The terminal said "Sign-in required" earlier; it must not be left saying that.
+  await until(() => out.includes("✓ secure (http) 1 tools"), "the terminal to say the server is online");
+  assert.ok(out.indexOf("✓ secure (http) 1 tools") > out.lastIndexOf("✗ secure (http) Sign-in required"));
+  assert.equal(out.split("✗ secure (http) Sign-in required").length - 1, 1, "the same state is not printed twice");
 
   const client = new Client({ name: "oauth-test", version: "1" });
   await client.connect(new StreamableHTTPClientTransport(new URL(base + "/mcp"), { requestInit: { headers: { authorization: `Bearer ${ADMIN}` } } }));
