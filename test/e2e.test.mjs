@@ -48,7 +48,8 @@ before(async () => {
   }));
   writeFileSync(join(home, ".cursor", "mcp.json"), JSON.stringify({ mcpServers: { linear: { url: "https://mcp.linear.app/mcp" }, api: { url: "https://${ORBIT_TEST_HOST}/mcp" } } }));
   proc = spawn(process.execPath, [join(root, "dist/cli.js"), "start", "--port", String(port), "--db", join(dir, "t.db")], {
-    env: { ...process.env, ORBIT_ADMIN_TOKEN: ADMIN, HOME: join(dir, "home"), ORBIT_TEST_HOST: "example.com" },
+    // os.homedir() reads USERPROFILE on Windows and HOME elsewhere.
+    env: { ...process.env, ORBIT_ADMIN_TOKEN: ADMIN, HOME: join(dir, "home"), USERPROFILE: join(dir, "home"), ORBIT_TEST_HOST: "example.com" },
     stdio: "ignore",
   });
   for (let i = 0; i < 50; i++) {
@@ -64,7 +65,7 @@ before(async () => {
 
 after(() => {
   proc?.kill();
-  rmSync(dir, { recursive: true, force: true });
+  rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
 test("setup steps are off until they happen", async () => {

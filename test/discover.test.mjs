@@ -99,6 +99,6 @@ test("discovers MCP servers from Zed settings.json with JSONC comments", () => {
     assert.equal(byName.linear.record.url, "https://mcp.linear.app/mcp");
     assert.deepEqual(byName.linear.record.headers, { Authorization: "Bearer secret" });
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 });

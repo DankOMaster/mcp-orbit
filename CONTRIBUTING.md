@@ -19,6 +19,7 @@ Requires Node.js 22.13 or newer.
 | `npm run dev:web` | dashboard with hot reload on `:5173` (proxies the API to `:8080`) |
 | `npm run docs:dev` | docs site |
 | `npm run build && npm test` | type-check, build and run the end-to-end tests |
+| `npm run test:ui` | click through the dashboard in a browser (run `npx playwright install chromium` once, and build first) |
 
 ## Layout
 
@@ -33,7 +34,8 @@ Requires Node.js 22.13 or newer.
 
 - Open an issue first for anything larger than a small fix, so we can agree on the approach.
 - Keep each pull request to one change, and add or update a test in `test/` when behaviour changes.
-- `npm run build && npm test` must pass.
+- `npm run build && npm test` must pass. CI also runs it on macOS and Windows, runs the dashboard browser tests,
+  builds the docs and the Docker image, and installs the packed npm package.
 - Update the docs in `docs/` when you change a flag, endpoint or user-facing behaviour.
 
 ## Releases

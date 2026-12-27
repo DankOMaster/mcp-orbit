@@ -97,7 +97,7 @@ test("confetti stays out of piped output", async () => {
     assert.equal(existsSync(join(home, ".mcp-orbit")), false);
   } finally {
     p.kill();
-    rmSync(home, { recursive: true, force: true });
+    rmSync(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 });
 
