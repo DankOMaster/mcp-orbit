@@ -6,6 +6,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- The dashboard follows the system color scheme on first visit; an explicit theme selection still takes precedence.
 - `CONTRIBUTING.md`, `SECURITY.md` and `SUPPORT.md` moved to `.github/`, and the FAQ is now a docs page at
   `/guide/faq`, to keep the repository root small.
 - The Docker files moved to `docker/`. Use `docker compose -f docker/docker-compose.yaml up -d` and
