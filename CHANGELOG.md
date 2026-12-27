@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
 ### Fixed
 - The terminal running `mcp-orbit start` prints a new line when a server's state changes, for example after you sign
   in from the dashboard. It used to keep showing "Sign-in required" from startup.
@@ -164,6 +166,7 @@ First release.
 - Activity log with latency, errors and the calling client.
 - Dashboard (light and dark), CLI, REST API, Docker image and docs site.
 
+[1.0.0]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.2...v1.0.0
 [0.4.2]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/sujay2306/mcp-orbit/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/sujay2306/mcp-orbit/compare/v0.3.5...v0.4.0
