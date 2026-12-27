@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- README: the search example no longer uses an angle-bracket placeholder. The README has not rendered on npmjs.com
+  since 0.4.0, where that placeholder was added.
+
 ## [1.0.1] - 2026-12-27
 
 ### Changed
