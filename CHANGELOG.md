@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- README: back to the 0.3.5 text for now, to test whether npmjs.com shows it again. The Zed, JSON output and Help
+  lines return once it does.
+
 ## [1.0.2] - 2026-12-27
 
 ### Fixed
