@@ -139,7 +139,7 @@ async function main() {
       const mode = (o.mode ?? process.env.ORBIT_MODE ?? "full") as "full" | "discover";
       if (mode !== "full" && mode !== "discover") throw new Error("--mode must be full or discover");
       const logKeep = parseLogKeep(
-        o["log-keep"] ?? process.env.ORBIT_LOG_KEEP,
+        o["log-keep"] ?? (process.env.ORBIT_LOG_KEEP || undefined),
         o["log-keep"] !== undefined ? "--log-keep" : "ORBIT_LOG_KEEP",
       );
       return start({

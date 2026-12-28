@@ -155,7 +155,7 @@ test("start rejects invalid --log-keep and ORBIT_LOG_KEEP values", () => {
     assert.equal(r.status, 1, `expected failure for --log-keep=${JSON.stringify(bad)}`);
     assert.match(r.stderr, /--log-keep.*positive whole number/);
   }
-  for (const bad of ["0", "-1", "2.5", "many", ""]) {
+  for (const bad of ["0", "-1", "2.5", "many"]) {
     const r = spawnSync(process.execPath, [cli, "start"], {
       env: { ...env, ORBIT_LOG_KEEP: bad },
       encoding: "utf8",
@@ -166,15 +166,21 @@ test("start rejects invalid --log-keep and ORBIT_LOG_KEEP values", () => {
   }
 });
 
-test("help lists --log-keep and ORBIT_LOG_KEEP, and start accepts valid values", async () => {
-  const help = run("help");
-  assert.equal(help.status, 0);
-  assert.match(help.stdout, /--log-keep/);
-  assert.match(help.stdout, /ORBIT_LOG_KEEP/);
+async function getFreePort() {
+  const srv = createServer();
+  await new Promise((resolve, reject) => {
+    srv.once("error", reject);
+    srv.listen(0, "127.0.0.1", resolve);
+  });
+  const { port } = srv.address();
+  await new Promise((resolve) => srv.close(resolve));
+  return String(port);
+}
 
-  const port = String(23000 + Math.floor(Math.random() * 1000));
-  const p = spawn(process.execPath, [cli, "start", "--port", port, "--db", ":memory:", "--log-keep", "25"], {
-    env: { ...env, ORBIT_LOG_KEEP: "invalid-overridden-by-flag" },
+async function waitForStart(args, extraEnv = {}) {
+  const port = await getFreePort();
+  const p = spawn(process.execPath, [cli, "start", "--port", port, "--db", ":memory:", ...args], {
+    env: { ...env, ...extraEnv },
     stdio: ["ignore", "pipe", "pipe"],
   });
   try {
@@ -186,10 +192,23 @@ test("help lists --log-keep and ORBIT_LOG_KEEP, and start accepts valid values",
       p.on("exit", (code) => (clearTimeout(t), reject(new Error(`start exited (${code}): ${err}`))));
       p.stdout.on("data", (d) => (out += d).includes("listening on") && (clearTimeout(t), resolve()));
     });
-    assert.match(out, /listening on/);
+    return out;
   } finally {
     p.kill();
   }
+}
+
+test("help lists --log-keep and ORBIT_LOG_KEEP, and start accepts valid or empty env values", async () => {
+  const help = run("help");
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /--log-keep/);
+  assert.match(help.stdout, /ORBIT_LOG_KEEP/);
+
+  const flagOut = await waitForStart(["--log-keep", "25"], { ORBIT_LOG_KEEP: "invalid-overridden-by-flag" });
+  assert.match(flagOut, /listening on/);
+
+  const emptyEnvOut = await waitForStart([], { ORBIT_LOG_KEEP: "" });
+  assert.match(emptyEnvOut, /listening on/);
 });
 
 test("Store.pruneCalls keeps only the requested number of newest calls", () => {
