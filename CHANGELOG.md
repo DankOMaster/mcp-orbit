@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Import finds the MCP servers configured in Cline and Roo Code (from VS Code and VS Code Insiders global storage),
+  on the command line and in the dashboard.
+
 ### Changed
 - `CONTRIBUTING.md`, `SECURITY.md` and `SUPPORT.md` moved to `.github/`, and the FAQ is now a docs page at
   `/guide/faq`, to keep the repository root small.
